@@ -45,6 +45,11 @@
     <script type="application/ld+json" id="schema-jsonld"></script>
   </head>
   <body>
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <noscript>
+      <p class="noscript-msg">Ative o JavaScript para ver as músicas, a agenda e os links das plataformas.</p>
+    </noscript>
+
     <!-- Header -->
     <header class="site-header" id="site-header">
       <div class="header-bar">
@@ -92,9 +97,10 @@
       </div>
     </header>
 
-    <main>
+    <main id="conteudo" tabindex="-1">
       <!-- Hero -->
       <section id="topo" class="hero">
+        <h1 class="sr-only" data-bind="artista-nome"></h1>
         <img class="hero-bg" src="assets/img/hero-bg.webp" data-bind="fundo-hero" alt="" fetchpriority="high" />
         <div class="hero-veil"></div>
 

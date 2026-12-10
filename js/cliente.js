@@ -60,7 +60,7 @@ window.__CLIENTE__ = {
       "descricao": "{Generos} — o catálogo inteiro num só lugar.",
       "youtube": "https://www.youtube.com/playlist?list=PLPBQzCTSvArw",
       "spotify": "https://open.spotify.com/playlist/3tzmaicY4fM8QUbZNbZtOJ",
-      "capa": "assets/img/quinhas-sounds.webp",
+      "capa": "assets/img/playlist-destaque.webp",
       "destaque": true
     },
     {

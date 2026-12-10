@@ -43,5 +43,7 @@ Scripts clássicos carregados no fim do `<body>`, nesta ordem, compartilhando va
 4. `js/main.js` — renderiza as listas e o comportamento (modal de plataformas, preview de áudio, busca, menu, scroll)
 
 - Texto fixo novo no HTML: adicione `data-bind="..."` no elemento e o campo correspondente em `textos` (ou `artista`) + `bindText` em `site.js`, e documente em `docs/CLIENTE.md` e `cliente.exemplo.js`.
+- `404.html` é autocontida (CSS inline, sem dados do cliente) — não depende de `css/` nem de `js/`.
+- Acessibilidade: manter um único `<h1>` (nome do artista, oculto visualmente no hero), o link "Pular para o conteúdo" e `alt` em toda imagem.
 - Cores: use `var(--accent)` / `color-mix(in srgb, var(--accent) N%, transparent)`; nunca hex fixo do vermelho.
 - Caminhos sempre relativos (o site roda no GitHub Pages em subpasta). Mantenha o `.nojekyll`.

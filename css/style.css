@@ -114,6 +114,39 @@ button *,
   border: 0;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.noscript-msg {
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+}
+
 /* Spans usados como blocos dentro de <button> (HTML não permite div/h3 ali). */
 .track-cover,
 .track-meta,

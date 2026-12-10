@@ -27,7 +27,8 @@ Fora isso, `index.html`, `css/` e os demais JS não precisam ser tocados.
 ## Estrutura
 
 ```text
-index.html               Estrutura da página (sem dados do cliente)
+index.html               Estrutura da página (dados do cliente só no bloco de meta tags)
+404.html                 Página de erro (genérica, não precisa editar)
 css/style.css            Estilos (a cor principal vem de site.corDestaque)
 js/cliente.js            Dados do cliente  ← editar aqui
 js/cliente.exemplo.js    Esqueleto comentado de cliente.js
