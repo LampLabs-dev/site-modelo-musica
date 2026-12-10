@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quinhas-fieti.vercel.app/sitemap.xml
+Sitemap: https://lamplabs-dev.github.io/site-modelo-musica/sitemap.xml

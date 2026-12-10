@@ -15,7 +15,7 @@ window.__CLIENTE__ = {
     ]
   },
   "site": {
-    "dominio": "https://quinhas-fieti.vercel.app/",
+    "dominio": "https://lamplabs-dev.github.io/site-modelo-musica/",
     "titulo": "Quinhas Fieti",
     "descricao": "Página oficial de Quinhas Fieti — {generos} e lançamentos com links para ouvir nas plataformas.",
     "descricaoCompartilhamento": "Discografia e lançamentos de Quinhas Fieti em {generos}, com links para ouvir nas plataformas.",

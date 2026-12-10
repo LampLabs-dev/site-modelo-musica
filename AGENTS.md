@@ -19,7 +19,7 @@ Cada cliente é um clone deste repositório com seus próprios dados.
 3. Atualizar o bloco de meta tags do `index.html` com os mesmos valores do `cliente.js` (gêneros por extenso, `og:image` com URL absoluta).
 4. Trocar o domínio em `robots.txt` e `sitemap.xml`.
 5. `node --check js/cliente.js`, abrir o site e seguir o checklist de `docs/CLIENTE.md`.
-6. Buscar "quinhas" / "fieti" no projeto: não deve sobrar nada além da documentação.
+6. Buscar "quinhas", "fieti" e "lamplabs-dev.github.io" no projeto: não deve sobrar nada além da documentação.
 
 ## Ao cadastrar ou alterar dados
 

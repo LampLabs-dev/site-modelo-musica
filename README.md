@@ -5,7 +5,7 @@ Modelo de site one-page para artistas: discografia por gênero, agenda de lança
 **HTML + CSS + JavaScript puro** — sem build, sem `npm install`, sem dependências (só Google Fonts).
 Os dados de demonstração são do artista **Quinhas Fieti**.
 
-Demo publicada: <https://quinhas-fieti.vercel.app/>
+Demo publicada: <https://lamplabs-dev.github.io/site-modelo-musica/>
 
 ## Documentação
 

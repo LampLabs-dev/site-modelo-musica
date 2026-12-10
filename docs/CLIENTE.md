@@ -256,7 +256,7 @@ Depois de abrir, o `site.js` reaplica esses valores a partir do `cliente.js`; se
 
 ### `robots.txt` e `sitemap.xml`
 
-Trocar o domínio da demo (`https://quinhas-fieti.vercel.app/`) por `site.dominio` nos dois arquivos.
+Trocar o domínio da demo (`https://lamplabs-dev.github.io/site-modelo-musica/`) por `site.dominio` nos dois arquivos.
 
 ---
 
