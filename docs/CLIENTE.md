@@ -43,7 +43,7 @@ Os tokens funcionam em: `artista.bio`, `site.descricao`, `site.descricaoComparti
 
 | Campo | Tipo | Obrigatório | Onde aparece |
 |-------|------|:-----------:|--------------|
-| `nome` | texto | sim | Seção Sobre, rodapé, `alt` das imagens, SEO |
+| `nome` | texto | sim | Título principal da página (`<h1>`, oculto visualmente), seção Sobre, rodapé, `alt` das imagens, SEO |
 | `nomeLegal` | texto | não | Seção Sobre e meta `author`. Vazio = usa `nome` |
 | `email` | texto | não | Links de contato (Sobre e rodapé). Vazio = links somem |
 | `frase` | texto | não | Frase em destaque (cor principal) na seção Sobre |
