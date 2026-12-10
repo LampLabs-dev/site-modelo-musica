@@ -262,6 +262,35 @@ Trocar o domínio da demo (`https://quinhas-fieti.vercel.app/`) por `site.domini
 
 ## Receitas
 
+### Preparar imagens e áudios
+
+Nunca suba o arquivo original (foto da câmera, capa em 3000 px, música inteira): redimensione e comprima antes.
+
+| Arquivo | Onde | Tamanho | Peso máximo |
+|---------|------|---------|-------------|
+| Capa da faixa | `assets/covers/*.webp` | 640×640 | 100 KB |
+| Fundo do hero | `assets/img/hero-bg.webp` | Até 1920 px de largura | 250 KB |
+| Logo / ícone redondo | `assets/img/logo.webp` / `icone_redondo.webp` | 448×448 / 96×96 | 50 KB / 10 KB |
+| Compartilhamento | `assets/img/og.jpg` | 1200×630 | 200 KB |
+| Favicon | `assets/img/favicon.ico` | 16, 32 e 48 px | 20 KB |
+| Ícone | `assets/img/icon.png` | 512×512 | 100 KB |
+| Preview | `assets/previews/*.mp3` | ~30 s, 128 kbps | 500 KB |
+
+**Sem instalar nada:** abra a imagem no [Squoosh](https://squoosh.app), ajuste o tamanho em *Resize*, escolha *WebP* com qualidade ~80 e baixe.
+
+**Com Python** (`pip install pillow`), na raiz do projeto:
+
+```bash
+# Capa: recorta quadrada e salva em WebP
+python -c "from PIL import Image, ImageOps as O; im=Image.open('capa-original.jpg').convert('RGB'); O.fit(im,(640,640),Image.LANCZOS).save('assets/covers/minha-faixa.webp',quality=80,method=6)"
+```
+
+**Preview com ffmpeg** (30 s a partir de 1 min, 128 kbps):
+
+```bash
+ffmpeg -ss 60 -t 30 -i musica.wav -b:a 128k assets/previews/minha-faixa.mp3
+```
+
 ### Adicionar uma faixa
 
 1. Salve a capa em `assets/covers/<id>.webp` e o preview em `assets/previews/<id>.mp3`.
@@ -292,6 +321,7 @@ Altere `site.corDestaque`. Todo o vermelho do layout é derivado dessa cor.
 - [ ] `site.dominio` com a URL final
 - [ ] Imagens trocadas em `assets/img/`, capas em `assets/covers/`, previews em `assets/previews/`
 - [ ] Arquivos da demo que não são usados apagados de `assets/`
+- [ ] Imagens e áudios dentro dos tamanhos e pesos de [Preparar imagens e áudios](#preparar-imagens-e-áudios)
 - [ ] Bloco de meta tags do `index.html` igual ao `cliente.js` (título, descrições, domínio, imagem com URL absoluta)
 - [ ] Domínio atualizado em `robots.txt` e `sitemap.xml`
 - [ ] Site aberto localmente sem aviso vermelho e sem imagem quebrada
