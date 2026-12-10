@@ -18,10 +18,11 @@ Os dados de demonstração são do artista **Quinhas Fieti**.
 1. Clone este repositório com o nome do cliente.
 2. Preencha **`js/cliente.js`** — é o único arquivo de dados ([referência](docs/CLIENTE.md)).
 3. Troque imagens e áudios em `assets/` e apague os da demo.
-4. Troque o domínio em `robots.txt` e `sitemap.xml`.
-5. Publique (GitHub Pages, Vercel, Netlify…) e siga o [checklist de entrega](docs/CLIENTE.md#checklist-de-entrega).
+4. Copie título, descrições, domínio e imagem para o bloco **PREENCHER POR CLIENTE** no `<head>` do `index.html` ([por quê](docs/CLIENTE.md#meta-tags-no-indexhtml)).
+5. Troque o domínio em `robots.txt` e `sitemap.xml`.
+6. Publique (GitHub Pages, Vercel, Netlify…) e siga o [checklist de entrega](docs/CLIENTE.md#checklist-de-entrega).
 
-`index.html`, `css/` e os demais JS não precisam ser tocados.
+Fora isso, `index.html`, `css/` e os demais JS não precisam ser tocados.
 
 ## Estrutura
 

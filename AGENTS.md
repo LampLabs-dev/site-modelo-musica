@@ -8,11 +8,23 @@ Cada cliente é um clone deste repositório com seus próprios dados.
 - **Todo** dado do cliente fica em `js/cliente.js` (`window.__CLIENTE__`). A referência completa dos campos está em `docs/CLIENTE.md` — leia antes de editar.
 - `js/cliente.exemplo.js` é o esqueleto em branco; mantenha-o sincronizado se a estrutura mudar.
 - Arquivos do cliente: `assets/img/` (identidade), `assets/covers/` (capas), `assets/previews/` (MP3).
-- O domínio também aparece em `robots.txt` e `sitemap.xml`.
+- **Duplicados à mão** (as redes sociais não executam JS):
+  - bloco `PREENCHER POR CLIENTE` no `<head>` do `index.html` — mapeamento campo a campo em `docs/CLIENTE.md#meta-tags-no-indexhtml`;
+  - domínio em `robots.txt` e `sitemap.xml`.
+
+## Novo cliente — roteiro
+
+1. Preencher `js/cliente.js` com os dados recebidos (estrutura em `js/cliente.exemplo.js`).
+2. Colocar imagens/áudios em `assets/` e apagar os arquivos da demo (Quinhas Fieti) que não forem usados.
+3. Atualizar o bloco de meta tags do `index.html` com os mesmos valores do `cliente.js` (gêneros por extenso, `og:image` com URL absoluta).
+4. Trocar o domínio em `robots.txt` e `sitemap.xml`.
+5. `node --check js/cliente.js`, abrir o site e seguir o checklist de `docs/CLIENTE.md`.
+6. Buscar "quinhas" / "fieti" no projeto: não deve sobrar nada além da documentação.
 
 ## Ao cadastrar ou alterar dados
 
-- Edite apenas `js/cliente.js` e `assets/`. Não coloque dados do cliente em `index.html`, `css/` ou nos outros JS.
+- Dados do cliente ficam em `js/cliente.js`, `assets/` e nos três pontos duplicados acima. Não coloque dados em `css/` nem nos outros JS.
+- Ao mudar `site.*`, `artista.nome`, `artista.nomeLegal` ou `imagens.compartilhamento`, atualize também o bloco de meta tags do `index.html`.
 - Datas em `AAAA-MM-DD`; caminhos relativos sem `/` inicial; `id` minúsculo, sem acento, único.
 - `faixas[].genero` precisa ser um `id` existente em `generos`.
 - Versões da mesma música compartilham o `titulo` exato e diferem em `versao`.

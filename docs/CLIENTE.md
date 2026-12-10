@@ -16,6 +16,7 @@ Este documento descreve cada campo, o que ele controla na página e o que aconte
 - [`redes`](#redes)
 - [`playlists`](#playlists)
 - [`faixas`](#faixas)
+- [Fora do `cliente.js`](#fora-do-clientejs)
 - [Receitas](#receitas)
 - [Checklist de entrega](#checklist-de-entrega)
 - [Problemas comuns](#problemas-comuns)
@@ -61,7 +62,9 @@ Os tokens funcionam em: `artista.bio`, `site.descricao`, `site.descricaoComparti
 | `corDestaque` | cor | sim | Cor principal do site inteiro (botões, destaques, brilhos) |
 | `fusoHorario` | texto | não | Define o “hoje” da agenda. Padrão `America/Sao_Paulo` |
 
-\* Sem domínio o site funciona, mas a prévia de compartilhamento não mostra imagem.
+\* Sem domínio o site funciona, mas canonical e schema ficam incompletos.
+
+> Os campos de `site` (e `imagens.compartilhamento`) também precisam ser copiados para o `<head>` do `index.html` — ver [Meta tags no `index.html`](#meta-tags-no-indexhtml).
 
 ---
 
@@ -225,6 +228,38 @@ A primeira tela mostra os **2 lançamentos mais recentes** já disponíveis — 
 
 ---
 
+## Fora do `cliente.js`
+
+Três lugares repetem dados do cliente e são editados à mão. Todos os outros arquivos ficam intactos.
+
+### Meta tags no `index.html`
+
+WhatsApp, Instagram, Facebook, X e LinkedIn **não executam JavaScript**: a prévia de um link compartilhado (título, texto e imagem) vem do HTML puro. Por isso o bloco entre `PREENCHER POR CLIENTE` e `FIM DO BLOCO POR CLIENTE`, no `<head>` do `index.html`, precisa ter os mesmos valores do `cliente.js`.
+
+| Tag no `index.html` | Valor (de `js/cliente.js`) |
+|---------------------|----------------------------|
+| `<title>`, `og:title`, `twitter:title` | `site.titulo` |
+| `description` | `site.descricao` |
+| `og:description`, `twitter:description` | `site.descricaoCompartilhamento` |
+| `author` | `artista.nomeLegal` |
+| `canonical`, `og:url` | `site.dominio` |
+| `og:site_name`, `og:image:alt`, `twitter:image:alt` | `artista.nome` |
+| `og:image`, `twitter:image` | `site.dominio` + `imagens.compartilhamento` (URL absoluta, ex.: `https://dominio.com.br/assets/img/og.jpg`) |
+
+Regras:
+
+- Escreva os gêneros por extenso — `{generos}` só é substituído pelo JavaScript.
+- Aspas duplas dentro do texto viram `&quot;`.
+- Se a imagem de compartilhamento não for 1200×630, ajuste `og:image:width` e `og:image:height`.
+
+Depois de abrir, o `site.js` reaplica esses valores a partir do `cliente.js`; se os dois divergirem, o navegador mostra o do `cliente.js` e as redes sociais mostram o do `index.html`.
+
+### `robots.txt` e `sitemap.xml`
+
+Trocar o domínio da demo (`https://quinhas-fieti.vercel.app/`) por `site.dominio` nos dois arquivos.
+
+---
+
 ## Receitas
 
 ### Adicionar uma faixa
@@ -257,6 +292,7 @@ Altere `site.corDestaque`. Todo o vermelho do layout é derivado dessa cor.
 - [ ] `site.dominio` com a URL final
 - [ ] Imagens trocadas em `assets/img/`, capas em `assets/covers/`, previews em `assets/previews/`
 - [ ] Arquivos da demo que não são usados apagados de `assets/`
+- [ ] Bloco de meta tags do `index.html` igual ao `cliente.js` (título, descrições, domínio, imagem com URL absoluta)
 - [ ] Domínio atualizado em `robots.txt` e `sitemap.xml`
 - [ ] Site aberto localmente sem aviso vermelho e sem imagem quebrada
 - [ ] Modal de uma faixa aberto e links conferidos
@@ -272,5 +308,5 @@ Altere `site.corDestaque`. Todo o vermelho do layout é derivado dessa cor.
 | Página carrega mas fica vazia | Mesmo caso acima, ou `generos` vazio |
 | Faixa não aparece na discografia | `genero` não bate com nenhum `id` de `generos` |
 | Imagem quebrada | Caminho errado ou com `/` no início; nome do arquivo com maiúscula diferente (o servidor diferencia) |
-| Prévia do WhatsApp sem imagem | `site.dominio` vazio/errado, ou o WhatsApp guardou cache (teste com `?v=2` no fim do link) |
+| Prévia do WhatsApp sem imagem ou com dados da demo | Bloco de meta tags do `index.html` não atualizado, `og:image` sem URL absoluta, ou cache do WhatsApp (teste com `?v=2` no fim do link) |
 | Lançamento ainda aparece como “Em breve” no dia | Confira `lancamento` e `site.fusoHorario` |
