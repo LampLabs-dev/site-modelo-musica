@@ -274,11 +274,11 @@
         </div>
         <div class="smart-desktop-info">
           <div class="smart-desktop-top">${trackMetaMarkup(track, "smart-link-title-desktop", false, showVersion)}${close}</div>
-          <button type="button" class="preview-btn preview-btn--desktop" data-preview-btn>${previewButtonContent(playing)}</button>
+          <button type="button" class="preview-btn preview-btn--desktop" data-preview-btn${track.preview ? "" : " hidden"}>${previewButtonContent(playing)}</button>
         </div>
       </div>
       <div class="smart-body">
-        <button type="button" class="preview-btn preview-btn--mobile" data-preview-btn>${previewButtonContent(playing)}</button>
+        <button type="button" class="preview-btn preview-btn--mobile" data-preview-btn${track.preview ? "" : " hidden"}>${previewButtonContent(playing)}</button>
         <p class="platform-label">Ouça nas plataformas</p>
         <ul class="platform-list">${platformListMarkup(track)}</ul>
       </div>`;
