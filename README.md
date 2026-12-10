@@ -1,91 +1,81 @@
-# Quinhas Fieti — site oficial
+# Site modelo — música
 
-Site one-page do projeto musical **Quinhas Fieti**: discografia, agenda, playlists, busca e smart-links para as plataformas.
+Modelo de site one-page para artistas: discografia por gênero, agenda de lançamentos, playlists, busca (Ctrl+K) e modal com links para todas as plataformas + preview em áudio.
 
-Stack: **HTML + CSS + JavaScript puro**. Sem build, sem `npm install`, sem dependências (só as fontes do Google Fonts).
+Stack: **HTML + CSS + JavaScript puro**. Sem build, sem `npm install`, sem dependências (só Google Fonts).
+Os dados de demonstração são do artista **Quinhas Fieti**.
 
 ---
 
-## Rodar local
+## Novo cliente — passo a passo
 
-Abrir o `index.html` direto no navegador já funciona. Para testar como em produção, sirva a pasta:
+1. Clone este repositório com o nome do cliente.
+2. Edite **`js/cliente.js`** — é o único arquivo de dados. Todos os campos estão explicados em `js/cliente.exemplo.js` (que é um esqueleto em branco para começar do zero).
+3. Troque as imagens e áudios em `assets/` (veja tamanhos abaixo) e apague os que não forem usados.
+4. Troque o domínio em `robots.txt` e `sitemap.xml`.
+5. Suba (GitHub Pages, Vercel, Netlify…).
 
-```bash
-npx serve .          # ou: python -m http.server 8000
-```
+O `index.html`, o CSS e os outros JS não precisam ser tocados.
 
-Deploy: qualquer hospedagem estática (Vercel, Netlify, GitHub Pages…) apontando para a raiz do repositório.
+### O que dá para configurar em `js/cliente.js`
+
+| Bloco | Conteúdo |
+|-------|----------|
+| `artista` | Nome, nome legal (rodapé), e-mail, frase de destaque, bio |
+| `site` | Domínio, título, descrições (SEO e compartilhamento), cor principal, fuso horário |
+| `imagens` | Ícone do topo, logo, fundo do hero, imagem de compartilhamento, favicon |
+| `textos` | Títulos e textos das seções |
+| `generos` | Gêneros — viram as fileiras da discografia e os filtros da agenda |
+| `redes` | YouTube, Instagram, TikTok, Spotify |
+| `playlists` | Playlist em destaque + playlists por gênero (lista vazia esconde a seção) |
+| `faixas` | Catálogo: capa, preview, data, cor e links de cada faixa |
+
+Em qualquer texto, `{generos}` vira “trap, pop e pagode” e `{Generos}` vira “Trap, Pop e Pagode”.
+
+### Imagens e áudios
+
+| Arquivo | Tamanho recomendado |
+|---------|---------------------|
+| Capas das faixas (`assets/covers/`) | Quadradas, 640×640, WebP |
+| Previews (`assets/previews/`) | MP3 curto (~30 s) |
+| Ícone do topo | 96×96, redondo |
+| Logo do hero | 448×448, redondo |
+| Fundo do hero | Até 1920px, WebP |
+| Imagem de compartilhamento | 1200×630, JPG |
+| `icon.png` | 512×512 |
 
 ---
 
 ## Estrutura
 
 ```text
-index.html            Página inteira (textos fixos, metadados, overlays)
-css/style.css         Todos os estilos
-js/data.js            Catálogo, gêneros, playlists, redes e helpers (fonte da verdade)
-js/icons.js           Ícones SVG
-js/app.js             Renderização e comportamento (modal, preview, busca, agenda…)
-assets/covers/        Capas (WebP 640px)
-assets/previews/      Trechos MP3
-assets/img/           Hero, logo, ícone do header, capa do Quinha's Sounds
-llms.txt, index.md, catalog.md   Resumos para agentes/LLMs
+index.html               Estrutura da página (sem dados do cliente)
+css/style.css            Estilos (a cor principal vem de site.corDestaque)
+js/cliente.js            Dados do cliente  ← editar aqui
+js/cliente.exemplo.js    Esqueleto comentado de cliente.js
+js/site.js               Lê cliente.js, monta o catálogo e preenche head/textos
+js/main.js               Renderização das listas e comportamento (modal, preview, busca, agenda…)
+js/icons.js              Ícones SVG
+assets/                  Capas, previews e imagens
 ```
-
-Seções da página: Header (+ busca Ctrl+K) · Hero (últimos drops) · Discografia `#musicas` · Agenda `#agenda` · Playlists `#playlists` · Sobre `#sobre` · Footer · Modal de plataformas.
 
 ---
 
-## Como alterar o catálogo
+## Rodar local
 
-### Nova faixa
+Abrir o `index.html` direto no navegador já funciona. Para testar como em produção:
 
-Em [`js/data.js`](js/data.js), no array `tracks`:
-
-```js
-{
-  id: "slug-unico",
-  title: "Título",
-  version: "Versão Pagode", // opcional
-  genre: "pagode",          // trap | pop | pagode
-  cover: "assets/covers/arquivo.webp",
-  releaseDate: "2026-12-20", // YYYY-MM-DD; omitir = a definir
-  youtubeId: "...",
-  preview: "assets/previews/arquivo.mp3",
-  accentColor: "#e20600",
-  platforms: {
-    ...platforms("YOUTUBE_ID"), // ou emptyPlatforms()
-    spotify: "https://...",
-    // null = "Em breve" no modal
-  },
-}
+```bash
+npx serve .          # ou: python -m http.server 8000
 ```
 
-Coloque a capa em `assets/covers/` (WebP quadrado, ~640px) e o MP3 em `assets/previews/`. Discografia, agenda, busca e hero passam a mostrar a faixa sozinhos.
-
-### Nova versão da mesma música
-
-Mesmo `title`, com `id` e `version` diferentes (ex.: `"Versão Pop"`). As versões aparecem juntas em abas no modal; a ordem vem de `versionRank` (oficial → versão de gênero → alternativas).
-
-### Novo gênero
-
-1. Em `genreOrder` (`js/data.js`): `{ id: "funk", label: "Funk" }`.
-2. Em `artist.playlists`: entrada com `genreId`, links (ou `null` = Em breve) e `cover`.
-3. Faixas novas com `genre: "funk"`.
-4. Atualizar os textos fixos que citam "trap, pop e pagode" no `index.html` (meta description e bio).
-
-### Agenda
-
-- Status: `available` · `next` (próximo drop datado) · `soon` · `tba` — via `getAgendaStatuses`.
-- “Hoje” usa o fuso **America/Sao_Paulo**.
-- Mobile: 4 linhas + Ver mais / Ver menos.
+O `.nojekyll` na raiz é necessário para o GitHub Pages servir os arquivos sem processar.
 
 ---
 
-## Checklist de lançamento
+## Regras do catálogo
 
-1. Faixa + capa WebP + preview MP3 em `js/data.js` / `assets/`.
-2. Links de plataforma (ou `null`).
-3. `releaseDate` correta (fuso SP).
-4. Conferir discografia, agenda (Próxima), busca e modal.
-5. Atualizar `catalog.md` se quiser manter o resumo para LLMs em dia.
+- **Versões:** faixas com o mesmo `titulo` e `versao` diferente aparecem juntas, em abas, no modal. Ordem: Oficial → “Versão X” → “Versão X Alternativa” → “Versão Alternativa”.
+- **Agenda:** lançadas = Disponível; o primeiro lançamento futuro = Próxima; os seguintes = Em breve; sem data = A definir. O “hoje” usa `site.fusoHorario`.
+- **Hero:** mostra os 2 últimos lançamentos (some se nada foi lançado ainda).
+- **Plataformas:** `youtubeId` preenche YouTube e YouTube Music; as que faltarem aparecem como “Em breve”.

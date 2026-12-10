@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quinhas-fieti.vercel.app/sitemap.xml

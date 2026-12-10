@@ -4,41 +4,31 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#050505" />
-    <title>Quinhas Fieti</title>
-    <meta
-      name="description"
-      content="Página oficial de Quinhas Fieti — trap, pop e pagode e lançamentos com links para ouvir nas plataformas."
-    />
-    <link rel="canonical" href="https://quinhas-fieti.vercel.app/" />
-    <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <link rel="alternate" type="text/markdown" href="llms.txt" title="llms.txt" />
-    <link rel="describedby" href="llms.txt" type="text/markdown" />
+    <!-- Textos, links e imagens abaixo são preenchidos por js/site.js a partir de js/cliente.js. -->
+    <title>Site modelo — música</title>
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <link rel="canonical" href="" />
 
-    <meta property="og:title" content="Quinhas Fieti" />
-    <meta
-      property="og:description"
-      content="Discografia e lançamentos de Quinhas Fieti em trap, pop e pagode, com links para ouvir nas plataformas."
-    />
-    <meta property="og:url" content="https://quinhas-fieti.vercel.app/" />
-    <meta property="og:site_name" content="Quinhas Fieti" />
+    <meta property="og:title" content="" />
+    <meta property="og:description" content="" />
+    <meta property="og:url" content="" />
+    <meta property="og:site_name" content="" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://quinhas-fieti.vercel.app/opengraph-image.jpg" />
+    <meta property="og:image" content="" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Quinhas Fieti" />
+    <meta property="og:image:alt" content="" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Quinhas Fieti" />
-    <meta
-      name="twitter:description"
-      content="Discografia e lançamentos de Quinhas Fieti em trap, pop e pagode, com links para ouvir nas plataformas."
-    />
-    <meta name="twitter:image" content="https://quinhas-fieti.vercel.app/twitter-image.jpg" />
-    <meta name="twitter:image:alt" content="Quinhas Fieti" />
+    <meta name="twitter:title" content="" />
+    <meta name="twitter:description" content="" />
+    <meta name="twitter:image" content="" />
+    <meta name="twitter:image:alt" content="" />
 
-    <link rel="icon" href="favicon.ico" sizes="any" />
-    <link rel="icon" href="icon.png" type="image/png" sizes="512x512" />
-    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/img/icon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="assets/img/icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,19 +36,15 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap"
     />
-    <link rel="preload" as="image" href="assets/img/hero-bg.webp" fetchpriority="high" />
     <link rel="stylesheet" href="css/style.css" />
-
-    <script defer src="js/data.js"></script>
-    <script defer src="js/icons.js"></script>
-    <script defer src="js/app.js"></script>
+    <script type="application/ld+json" id="schema-jsonld"></script>
   </head>
   <body>
     <!-- Header -->
     <header class="site-header" id="site-header">
       <div class="header-bar">
-        <a href="#topo" class="header-logo" id="header-logo" aria-label="Quinhas Fieti — início">
-          <img src="assets/img/icone_redondo.webp" width="40" height="40" alt="Quinhas Fieti" />
+        <a href="#topo" class="header-logo" id="header-logo" data-bind="home-link" aria-label="Início">
+          <img src="assets/img/icone_redondo.webp" data-bind="icone" width="40" height="40" alt="" />
         </a>
 
         <nav class="header-nav" aria-label="Principal">
@@ -104,22 +90,23 @@
     <main>
       <!-- Hero -->
       <section id="topo" class="hero">
-        <img class="hero-bg" src="assets/img/hero-bg.webp" alt="" fetchpriority="high" />
+        <img class="hero-bg" src="assets/img/hero-bg.webp" data-bind="fundo-hero" alt="" fetchpriority="high" />
         <div class="hero-veil"></div>
 
         <div class="hero-content">
           <div class="hero-logo">
             <div class="hero-logo-glow"></div>
             <div class="hero-logo-img">
-              <img src="assets/img/logo.webp" width="224" height="224" alt="Quinhas Fieti" />
+              <img src="assets/img/logo.webp" data-bind="logo" width="224" height="224" alt="" />
             </div>
           </div>
 
-          <p class="hero-kicker">Últimos lançamentos</p>
-
-          <div class="hero-recent" id="hero-recent" hidden>
-            <ul id="hero-recent-list"></ul>
-            <a href="#agenda" class="hero-agenda-btn">Ver agenda</a>
+          <div id="hero-recent" hidden>
+            <p class="hero-kicker" data-bind="hero-titulo"></p>
+            <div class="hero-recent">
+              <ul id="hero-recent-list"></ul>
+              <a href="#agenda" class="hero-agenda-btn">Ver agenda</a>
+            </div>
           </div>
         </div>
 
@@ -132,8 +119,8 @@
       <section id="musicas" class="section">
         <div class="section-head gutter">
           <div>
-            <p class="eyebrow">Discografia</p>
-            <h2 class="section-title">As faixas</h2>
+            <p class="eyebrow" data-bind="discografia-eyebrow"></p>
+            <h2 class="section-title" data-bind="discografia-titulo"></h2>
           </div>
           <a href="#agenda" class="text-link">Ver agenda</a>
         </div>
@@ -144,11 +131,9 @@
       <section id="agenda" class="section section--bordered">
         <div class="gutter">
           <div class="agenda-head">
-            <p class="eyebrow">Calendário</p>
-            <h2 class="section-title">Agenda</h2>
-            <p class="section-lead section-lead--wide">
-              Cada drop na ordem certa — capa, versão e data num olhar.
-            </p>
+            <p class="eyebrow" data-bind="agenda-eyebrow"></p>
+            <h2 class="section-title" data-bind="agenda-titulo"></h2>
+            <p class="section-lead section-lead--wide" data-bind="agenda-texto"></p>
           </div>
           <div class="agenda-tabs" role="tablist" aria-label="Filtrar por gênero" id="agenda-tabs"></div>
           <div id="agenda-list"></div>
@@ -159,13 +144,13 @@
       <section id="playlists" class="section section--bordered">
         <div class="section-head gutter">
           <div>
-            <p class="eyebrow">Spotify · YouTube</p>
-            <h2 class="section-title">Playlists</h2>
-            <p class="section-lead">Além do drop: escolhe o clima ou ouve tudo de uma vez.</p>
+            <p class="eyebrow" data-bind="playlists-eyebrow"></p>
+            <h2 class="section-title" data-bind="playlists-titulo"></h2>
+            <p class="section-lead" data-bind="playlists-texto"></p>
           </div>
         </div>
         <div id="playlists-featured"></div>
-        <div class="playlists-genres">
+        <div class="playlists-genres" id="playlists-genres">
           <div class="row-head gutter">
             <h3 class="row-label">Por gênero</h3>
             <p class="row-count" id="playlists-count"></p>
@@ -179,28 +164,11 @@
         <div class="about gutter">
           <header class="about-head">
             <p class="eyebrow">Sobre</p>
-            <h2 class="about-title">Quinhas Fieti</h2>
-            <p class="about-closer">Quinhas Fieti — música que gruda.</p>
-            <a href="mailto:quinhasfieti@gmail.com" class="about-email">quinhasfieti@gmail.com</a>
+            <h2 class="about-title" data-bind="artista-nome"></h2>
+            <p class="about-closer" data-bind="artista-frase"></p>
+            <a href="" class="about-email" data-bind="email"></a>
           </header>
-          <div class="about-body">
-            <p>
-              Um projeto musical independente, criado para transformar sentimentos, histórias e
-              ideias em música.
-            </p>
-            <p>
-              Letras originais escritas por Quinhas Fieti, com produção e ferramentas de
-              inteligência artificial como parte do processo criativo.
-            </p>
-            <p>
-              Aqui você encontra trap, pop e pagode e diferentes sonoridades, sempre buscando criar
-              músicas marcantes, refrões que grudam e uma identidade própria.
-            </p>
-            <p>
-              Os lançamentos saem nas principais plataformas de streaming. Os links ficam aqui,
-              faixa por faixa.
-            </p>
-          </div>
+          <div class="about-body" data-bind="bio"></div>
         </div>
       </section>
     </main>
@@ -216,11 +184,11 @@
         <div class="footer-socials" id="footer-socials"></div>
         <div class="footer-text">
           <p>
-            <span class="footer-strong">Lucas Panfieti</span>
+            <span class="footer-strong" data-bind="artista-nome-legal"></span>
             <span class="footer-dot" aria-hidden="true">·</span>
-            <a href="mailto:quinhasfieti@gmail.com" class="footer-email">quinhasfieti@gmail.com</a>
+            <a href="" class="footer-email" data-bind="email"></a>
           </p>
-          <p class="footer-copy">© <span id="footer-year">2026</span> Quinhas Fieti</p>
+          <p class="footer-copy">© <span data-bind="ano"></span> <span data-bind="artista-nome"></span></p>
         </div>
       </div>
     </footer>
@@ -264,5 +232,10 @@
     </div>
 
     <div class="grain" aria-hidden="true"></div>
+
+    <script src="js/cliente.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>

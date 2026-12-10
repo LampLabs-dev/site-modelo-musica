@@ -1,7 +1,10 @@
-/* Quinhas Fieti — comportamento da página (JS puro, sem dependências). */
+/* Renderização das listas e comportamento da página (JS puro, sem dependências).
+   Depende do catálogo montado em js/site.js. */
 
 (function () {
   "use strict";
+
+  if (!window.__CLIENTE__) return;
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -372,7 +375,6 @@
     .map((s) => socialMarkup(s, "header"))
     .join("");
   $("#footer-socials").innerHTML = artist.socials.map((s) => socialMarkup(s, "footer")).join("");
-  $("#footer-year").textContent = new Date().getFullYear();
 
   function setMenu(open) {
     menuOpen = open;
@@ -854,6 +856,7 @@
     </div>`;
   }
 
+  $("#playlists-genres").hidden = genrePlaylists.length === 0;
   $("#playlists-count").textContent = `${genrePlaylists.length} ${genrePlaylists.length === 1 ? "lista" : "listas"}`;
 
   $("#playlists-row").innerHTML = genrePlaylists
